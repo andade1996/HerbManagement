@@ -1,0 +1,61 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(22, 119, 255, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(114, 46, 209, 0.14), transparent 45%),
+    #f2f5fa;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 12px 40px rgba(15, 35, 95, 0.12);
+  border-radius: 14px;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.login-hint {
+  margin: 16px 0 0;
+  font-size: 12px;
+  text-align: center;
+}
+
+.summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background: #f6f9ff;
+  border: 1px solid #dbe8ff;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.summary-bar b {
+  color: #1677ff;
+  font-weight: 600;
+}
+
+.medicine-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(5, 5, 5, 0.06);
+}
+
+.medicine-row:last-child {
+  border-bottom: none;
+}
