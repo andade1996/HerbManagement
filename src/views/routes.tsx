@@ -4,6 +4,7 @@ import RequireAuth from '../components/RequireAuth';
 import DashboardPage from './Dashboard';
 import LoginPage from './Login';
 import MedicinesPage from './Medicines';
+import QuotationPage from './Quotation';
 
 /** 后台页面路由：登录页 + 受保护的布局页 */
 export default function AppRoutes() {
@@ -15,6 +16,7 @@ export default function AppRoutes() {
         <Route element={<AdminLayout />}>
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/quotation" element={<QuotationPage />} />
           <Route path="/medicines" element={<MedicinesPage />} />
         </Route>
       </Route>

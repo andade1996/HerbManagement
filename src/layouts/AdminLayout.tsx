@@ -1,5 +1,6 @@
 import {
   DashboardOutlined,
+  FileExcelOutlined,
   LogoutOutlined,
   MedicineBoxOutlined,
   UserOutlined,
@@ -14,6 +15,7 @@ const menuRoute = {
   path: '/',
   routes: [
     { path: '/dashboard', name: '工作台', icon: <DashboardOutlined /> },
+    { path: '/quotation', name: '报价单', icon: <FileExcelOutlined /> },
     { path: '/medicines', name: '药材管理', icon: <MedicineBoxOutlined /> },
   ],
 };

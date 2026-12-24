@@ -2,6 +2,7 @@
 
 基于 Vite + React 19 + antd 6 / Ant Design Pro Components 的纯前端药材管理系统，**不需要后端服务器**，数据保存在浏览器本地（localStorage）。
 
+- **报价单**：上传客户给的 Excel，自动解析并加载成表格，表头为产品名称、公斤价、等级、规格、产地、厂家；支持搜索、按公斤价排序、分页、清空。
 - **药材管理**：药材名称、计量单位、单价、库存数量、备注、库存总值的增删改查；「取用」操作会自动扣减库存并实时算出剩余数量和剩余价值；支持导出 / 导入 JSON 备份。
 - **工作台**：药材种类、库存总量、库存总值、库存预警（库存 ≤ 5）及最近更新的药材。
 
@@ -34,12 +35,17 @@ src/
 │  ├─ Dashboard/
 │  │  ├─ index.tsx              # 工作台
 │  │  └─ MedicineRow.tsx        # 一行药材摘要
-│  └─ Medicines/
-│     ├─ index.tsx              # 页面组装：列表、接口调用、刷新
-│     ├─ columns.tsx            # 表格展示列
-│     ├─ MedicineFormModal.tsx  # 新增 / 编辑弹窗
-│     ├─ TakeModal.tsx          # 取用弹窗 + 剩余数量和剩余价值预览
-│     └─ BackupButtons.tsx      # 导出 / 导入 JSON 备份
+│  ├─ Medicines/
+│  │  ├─ index.tsx              # 页面组装：列表、接口调用、刷新
+│  │  ├─ columns.tsx            # 表格展示列
+│  │  ├─ MedicineFormModal.tsx  # 新增 / 编辑弹窗
+│  │  ├─ TakeModal.tsx          # 取用弹窗 + 剩余数量和剩余价值预览
+│  │  └─ BackupButtons.tsx      # 导出 / 导入 JSON 备份
+│  └─ Quotation/                # 报价单
+│     ├─ index.tsx              # 上传 Excel + 表格展示、搜索
+│     ├─ parseExcel.ts          # SheetJS 解析 Excel（定位表头、别名匹配、价格清洗）
+│     ├─ columns.tsx            # 报价单表格列
+│     └─ types.ts               # 报价单数据类型
 ├─ layouts/AdminLayout.tsx      # ProLayout 侧边栏布局
 ├─ components/RequireAuth.tsx   # 登录守卫
 ├─ api/
@@ -62,6 +68,7 @@ src/
 | --- | --- |
 | `/login` | 登录页（本地校验，登录态存 localStorage） |
 | `/dashboard` | 工作台：药材统计卡片、库存预警、最近更新的药材 |
+| `/quotation` | 报价单：上传 Excel（.xlsx / .xls / .csv）→ 解析第一个工作表 → 展示产品名称、公斤价、等级、规格、产地、厂家 |
 | `/medicines` | 药材管理：表格 + 搜索/筛选/排序 + 新增/编辑弹窗 + 取用 + 删除 + 备份 |
 
 药材字段：药材名称 `name`、计量单位 `unit`（份 / 克 / 千克 / 斤 / 盒…共 29 个常用单位，也可自定义）、单价 `unitPrice`（每个单位多少钱）、库存数量 `stock`、备注 `remark`、库存总值 `value = stock × unitPrice`。
