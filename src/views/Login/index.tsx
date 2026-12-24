@@ -39,7 +39,12 @@ export default function LoginPage() {
     <div className="login-page">
       <Card className="login-card" variant="borderless">
         <div className="login-brand">
-          <img src="/favicon.svg" alt="logo" width={44} height={44} />
+          <img
+            src={`${import.meta.env.BASE_URL}favicon.svg`}
+            alt="logo"
+            width={44}
+            height={44}
+          />
           <div>
             <Typography.Title level={3} style={{ margin: 0 }}>
               药材管理系统

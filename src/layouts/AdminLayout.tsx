@@ -40,7 +40,7 @@ export default function AdminLayout() {
   return (
     <ProLayout
       title="药材管理系统"
-      logo="/favicon.svg"
+      logo={`${import.meta.env.BASE_URL}favicon.svg`}
       layout="side"
       fixSiderbar
       fixedHeader
