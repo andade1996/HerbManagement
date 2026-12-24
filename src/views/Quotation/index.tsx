@@ -13,8 +13,9 @@ import {
   Upload,
 } from 'antd';
 import { useMemo, useState } from 'react';
-import { quotationColumns } from './columns';
+import { buildQuotationColumns } from './columns';
 import { parseQuotationFile } from './parseExcel';
+import QuotationCalculatorModal from './QuotationCalculatorModal';
 import type { QuotationRow } from './types';
 
 /** 报价单页：上传 Excel → 解析 → 按 6 列展示，可搜索 */
@@ -27,6 +28,7 @@ export default function QuotationPage() {
   const [skipped, setSkipped] = useState(0);
   const [keyword, setKeyword] = useState('');
   const [parsing, setParsing] = useState(false);
+  const [calcRow, setCalcRow] = useState<QuotationRow | null>(null);
 
   const handleFile = async (file: File) => {
     setParsing(true);
@@ -68,6 +70,8 @@ export default function QuotationPage() {
       ),
     );
   }, [rows, keyword]);
+
+  const columns = useMemo(() => buildQuotationColumns(setCalcRow), []);
 
   return (
     <PageContainer
@@ -127,16 +131,25 @@ export default function QuotationPage() {
 
           <Table<QuotationRow>
             rowKey="id"
-            columns={quotationColumns}
+            columns={columns}
             dataSource={filteredRows}
             pagination={{
-              pageSize: 10,
+              defaultPageSize: 10,
               showSizeChanger: true,
+              pageSizeOptions: ['10', '20', '50', '100'],
               showTotal: (total) => `共 ${total} 条`,
             }}
-            scroll={{ x: 960 }}
+            scroll={{ x: 1020 }}
           />
         </Card>
+      )}
+
+      {calcRow && (
+        <QuotationCalculatorModal
+          key={calcRow.id}
+          row={calcRow}
+          onClose={() => setCalcRow(null)}
+        />
       )}
     </PageContainer>
   );
